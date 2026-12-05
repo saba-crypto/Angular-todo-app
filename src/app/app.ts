@@ -4,7 +4,7 @@ import { TaskList } from './task-list/task-list';
 export type FilterStatus = 'active' | 'completed' | 'all';
 
 export interface Task {
-  id: number;
+  id: string;
   message: string;
   status: 'active' | 'completed';
 }
@@ -19,12 +19,12 @@ export class App {
   protected readonly title = signal('signals');
   public tasks = signal<Task[]>([
     {
-      id: 1,
+      id: crypto.randomUUID(),
       message: 'do homework',
       status: 'active',
     },
     {
-      id: 2,
+      id: crypto.randomUUID(),
       message: 'play tf2',
       status: 'completed',
     },
@@ -69,7 +69,7 @@ export class App {
     });
   }
 
-  onTaskComplete(id: number) {
+  onTaskComplete(id: string) {
     this.tasks.update((tasks) => {
       return tasks.map((task) => {
         if (task.id === id) {
@@ -80,7 +80,14 @@ export class App {
     });
   }
 
-  onTaskDelete(id: number) {
+  onTaskCreate(message: string): void {
+    this.tasks.update((tasks) => {
+      return [{ id: crypto.randomUUID(), message, status: 'active' }, ...tasks];
+    });
+    console.log(this.tasks());
+  }
+
+  onTaskDelete(id: string) {
     this.tasks.update((tasks) => {
       return tasks.filter((task) => {
         return task.id !== id;

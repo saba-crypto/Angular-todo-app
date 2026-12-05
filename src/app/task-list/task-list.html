@@ -1,1 +1,18 @@
-<p>task-list works!</p>
+<ul>
+  @for (task of tasks(); track task.id) {
+  <li [class.task-completed]="task.status === 'completed'">{{task.message}}</li>
+
+  <button (click)="taskDeleted.emit(task.id)">Remove task</button>
+  @if (task.status !== "completed") {
+  <button (click)="taskCompleted.emit(task.id)">Complete</button>
+  } } @empty {
+  <p>you have completed all tasks bro congrats</p>
+  }
+</ul>
+@if (isAddingNewTask()) {
+<input #taskInput type="text" />
+<button (click)="onTaskCreate(taskInput.value)">save</button>
+} @else {
+<button (click)="isAddingNewTask.set(true)">add new task</button>
+
+}
