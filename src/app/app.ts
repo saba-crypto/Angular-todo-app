@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, effect, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 type FilterStatus = 'active' | 'completed' | 'all';
@@ -32,9 +32,40 @@ export class App {
   public filter = signal<FilterStatus>('all');
   public searchTerm = signal<string>('');
 
-  public filteredTasks = computed(() => {
-    this.tasks().filter((task) => {
-      return task.status === this.filter() && task.status.includes(this.searchTerm());
+  public filteredTasks = computed<Task[]>(() => {
+    return this.tasks().filter((task) => {
+      return task.status === this.filter() && task.message.includes(this.searchTerm());
     });
   });
+  public completedCount = computed<number>(() => {
+    let totalCount = 0;
+    this.tasks().forEach((task) => {
+      if (task.status === 'completed') {
+        totalCount++;
+      }
+    });
+    return totalCount;
+  });
+  public activeCount = computed<number>(() => {
+    let totalCount = 0;
+    this.tasks().forEach((task) => {
+      if (task.status === 'active') {
+        totalCount++;
+      }
+    });
+    return totalCount;
+  });
+  public completionPercentage = computed(() => {
+    const total = this.tasks().length;
+    if (total === 0) return 0;
+
+    return Math.round((this.completedCount() / total) * 100);
+  });
+
+  constructor() {
+    effect(() => {
+      localStorage.setItem('tasks', JSON.stringify(this.tasks()));
+      console.log(this.tasks());
+    });
+  }
 }
