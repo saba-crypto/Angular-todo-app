@@ -1,17 +1,17 @@
 import { Component, computed, effect, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { TaskList } from './task-list/task-list';
 
-type FilterStatus = 'active' | 'completed' | 'all';
+export type FilterStatus = 'active' | 'completed' | 'all';
 
-interface Task {
-  id?: number;
+export interface Task {
+  id: number;
   message: string;
   status: 'active' | 'completed';
 }
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [TaskList],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -66,6 +66,25 @@ export class App {
     effect(() => {
       localStorage.setItem('tasks', JSON.stringify(this.tasks()));
       console.log(this.tasks());
+    });
+  }
+
+  onTaskComplete(id: number) {
+    this.tasks.update((tasks) => {
+      return tasks.map((task) => {
+        if (task.id === id) {
+          task.status = 'completed';
+        }
+        return task;
+      });
+    });
+  }
+
+  onTaskDelete(id: number) {
+    this.tasks.update((tasks) => {
+      return tasks.filter((task) => {
+        return task.id !== id;
+      });
     });
   }
 }
