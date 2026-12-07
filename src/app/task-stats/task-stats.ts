@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-task-stats',
@@ -6,4 +6,8 @@ import { Component } from '@angular/core';
   templateUrl: './task-stats.html',
   styleUrl: './task-stats.css',
 })
-export class TaskStats {}
+export class TaskStats {
+  public activeCount = input();
+  public completedCount = input();
+  public completionPercentage = input();
+}

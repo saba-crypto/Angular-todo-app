@@ -1,3 +1,8 @@
+<app-task-stats
+  [completedCount]="completedCount()"
+  [activeCount]="activeCount()"
+  [completionPercentage]="completionPercentage()"
+></app-task-stats>
 <app-task-filter (filterChange)="filter.set($event)"></app-task-filter>
 <app-task-list
   (taskDeleted)="onTaskDelete($event)"
