@@ -5,6 +5,18 @@ import { TaskStats } from './task-stats/task-stats';
 
 export type FilterStatus = 'active' | 'completed' | 'all';
 
+// [
+//   {
+//     id: crypto.randomUUID(),
+//     message: 'do homework',
+//     status: 'active',
+//   },
+//   {
+//     id: crypto.randomUUID(),
+//     message: 'play tf2',
+//     status: 'completed',
+//   },
+// ]
 export interface Task {
   id: string;
   message: string;
@@ -21,18 +33,7 @@ export class App {
   protected readonly title = signal('signals');
 
   //data
-  public tasks = signal<Task[]>([
-    {
-      id: crypto.randomUUID(),
-      message: 'do homework',
-      status: 'active',
-    },
-    {
-      id: crypto.randomUUID(),
-      message: 'play tf2',
-      status: 'completed',
-    },
-  ]);
+  public tasks = signal<Task[]>(JSON.parse(localStorage.getItem('tasks') ?? '[]') as Task[]);
   public filter = signal<FilterStatus>('all');
   public searchTerm = signal<string>('');
 
