@@ -4,3 +4,6 @@
   <option value="active">active</option>
   <option value="completed">completed</option>
 </select>
+
+<p>search tasks</p>
+<input #filterSearch (input)="onSearchChange(filterSearch.value)" type="text" />

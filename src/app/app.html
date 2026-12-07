@@ -3,7 +3,10 @@
   [activeCount]="activeCount()"
   [completionPercentage]="completionPercentage()"
 ></app-task-stats>
-<app-task-filter (filterChange)="filter.set($event)"></app-task-filter>
+<app-task-filter
+  (filterChange)="filter.set($event)"
+  (searchChange)="searchTerm.set($event)"
+></app-task-filter>
 <app-task-list
   (taskDeleted)="onTaskDelete($event)"
   (taskCompleted)="onTaskComplete($event)"

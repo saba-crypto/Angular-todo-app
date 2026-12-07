@@ -9,10 +9,15 @@ import { FilterStatus } from '../app';
 })
 export class TaskFilter {
   public filterChange = output<FilterStatus>();
+  public searchChange = output<string>();
 
   onFilterChange(filter: string) {
     if (filter) {
       this.filterChange.emit(filter.trim() as FilterStatus);
     }
+  }
+
+  onSearchChange(query: string) {
+    this.searchChange.emit(query.trim());
   }
 }
