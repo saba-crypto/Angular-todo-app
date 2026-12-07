@@ -1,5 +1,6 @@
 import { Component, computed, effect, signal } from '@angular/core';
 import { TaskList } from './task-list/task-list';
+import { TaskFilter } from './task-filter/task-filter';
 
 export type FilterStatus = 'active' | 'completed' | 'all';
 
@@ -11,7 +12,7 @@ export interface Task {
 
 @Component({
   selector: 'app-root',
-  imports: [TaskList],
+  imports: [TaskList, TaskFilter],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -32,9 +33,14 @@ export class App {
   public filter = signal<FilterStatus>('all');
   public searchTerm = signal<string>('');
 
-  public filteredTasks = computed<Task[]>(() => {
+  public filteredTasks = computed<Task[] | undefined>(() => {
     return this.tasks().filter((task) => {
-      return task.status === this.filter() && task.message.includes(this.searchTerm());
+      if (this.filter() === 'all' && task.message.includes(this.searchTerm())) {
+        return task;
+      } else if (this.filter() === task.status && task.message.includes(this.searchTerm())) {
+        return task;
+      }
+      return undefined;
     });
   });
   public completedCount = computed<number>(() => {
@@ -79,6 +85,7 @@ export class App {
       });
     });
   }
+  onFilterChange(filterName: string) {}
 
   onTaskCreate(message: string): void {
     this.tasks.update((tasks) => {

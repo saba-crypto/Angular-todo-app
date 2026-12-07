@@ -1,7 +1,8 @@
+<app-task-filter (filterChange)="filter.set($event)"></app-task-filter>
 <app-task-list
   (taskDeleted)="onTaskDelete($event)"
   (taskCompleted)="onTaskComplete($event)"
   (taskCreate)="onTaskCreate($event)"
-  [tasks]="tasks()"
+  [tasks]="filteredTasks()"
   [filter]="filter()"
 ></app-task-list>

@@ -1,1 +1,6 @@
-<p>task-filter works!</p>
+<p>select by filter</p>
+<select #filterSelect (change)="onFilterChange(filterSelect.value)">
+  <option selected value="all">all</option>
+  <option value="active">active</option>
+  <option value="completed">completed</option>
+</select>
