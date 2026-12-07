@@ -1,18 +1,31 @@
-<ul>
-  @for (task of tasks(); track task.id) {
-  <li [class.task-completed]="task.status === 'completed'">{{task.message}}</li>
+<section class="task-section">
+  <ul class="task-list">
+    @for (task of tasks(); track task.id) {
+      <li class="task-item">
+        <span class="task-message" [class.task-completed]="task.status === 'completed'">
+          {{task.message}}
+        </span>
 
-  <button (click)="taskDeleted.emit(task.id)">Remove task</button>
-  @if (task.status !== "completed") {
-  <button (click)="taskCompleted.emit(task.id)">Complete</button>
-  } } @empty {
-  <p>you have completed all tasks bro congrats</p>
-  }
-</ul>
-@if (isAddingNewTask()) {
-<input #taskInput type="text" />
-<button (click)="onTaskCreate(taskInput.value)">save</button>
-} @else {
-<button (click)="isAddingNewTask.set(true)">add new task</button>
+        <div class="task-actions">
+          @if (task.status !== "completed") {
+            <button class="btn btn-complete" (click)="taskCompleted.emit(task.id)">Complete</button>
+          }
+          <button class="btn btn-remove" (click)="taskDeleted.emit(task.id)">Remove</button>
+        </div>
+      </li>
+    } @empty {
+      <li class="task-empty">you have completed all tasks bro congrats</li>
+    }
+  </ul>
 
-}
+  <div class="task-creator">
+    @if (isAddingNewTask()) {
+      <div class="task-input-row">
+        <input #taskInput type="text" placeholder="Enter a new task..." />
+        <button class="btn btn-primary" (click)="onTaskCreate(taskInput.value)">Save</button>
+      </div>
+    } @else {
+      <button class="btn btn-add" (click)="isAddingNewTask.set(true)">+ Add new task</button>
+    }
+  </div>
+</section>

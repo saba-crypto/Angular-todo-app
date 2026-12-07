@@ -1,16 +1,25 @@
-<app-task-stats
-  [completedCount]="completedCount()"
-  [activeCount]="activeCount()"
-  [completionPercentage]="completionPercentage()"
-></app-task-stats>
-<app-task-filter
-  (filterChange)="filter.set($event)"
-  (searchChange)="searchTerm.set($event)"
-></app-task-filter>
-<app-task-list
-  (taskDeleted)="onTaskDelete($event)"
-  (taskCompleted)="onTaskComplete($event)"
-  (taskCreate)="onTaskCreate($event)"
-  [tasks]="filteredTasks()"
-  [filter]="filter()"
-></app-task-list>
+<main class="app-shell">
+  <header class="app-header">
+    <h1>Tasks</h1>
+  </header>
+
+  <app-task-stats
+    [totalCount]="tasks().length"
+    [completedCount]="completedCount()"
+    [activeCount]="activeCount()"
+    [completionPercentage]="completionPercentage()"
+  ></app-task-stats>
+
+  <app-task-filter
+    (filterChange)="filter.set($event)"
+    (searchChange)="searchTerm.set($event)"
+  ></app-task-filter>
+
+  <app-task-list
+    (taskDeleted)="onTaskDelete($event)"
+    (taskCompleted)="onTaskComplete($event)"
+    (taskCreate)="onTaskCreate($event)"
+    [tasks]="filteredTasks()"
+    [filter]="filter()"
+  ></app-task-list>
+</main>

@@ -1,3 +1,23 @@
-<p>completed tasks: <span>{{completedCount()}}</span></p>
-<p>active tasks: <span>{{activeCount()}}</span></p>
-<p>completion percentage: {{completionPercentage()}}%</p>
+<section class="stats-card">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <span class="stat-label">Total</span>
+      <span class="stat-value">{{totalCount()}}</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Active</span>
+      <span class="stat-value">{{activeCount()}}</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Completed</span>
+      <span class="stat-value">{{completedCount()}}</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Progress</span>
+      <span class="stat-value stat-accent">{{completionPercentage()}}%</span>
+    </div>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" [style.width.%]="completionPercentage()"></div>
+  </div>
+</section>

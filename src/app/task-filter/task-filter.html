@@ -1,9 +1,21 @@
-<p>select by filter</p>
-<select #filterSelect (change)="onFilterChange(filterSelect.value)">
-  <option selected value="all">all</option>
-  <option value="active">active</option>
-  <option value="completed">completed</option>
-</select>
+<section class="filter-bar">
+  <div class="filter-field filter-search">
+    <label for="filterSearch">Search</label>
+    <input
+      id="filterSearch"
+      #filterSearch
+      (input)="onSearchChange(filterSearch.value)"
+      type="text"
+      placeholder="Search tasks..."
+    />
+  </div>
 
-<p>search tasks</p>
-<input #filterSearch (input)="onSearchChange(filterSearch.value)" type="text" />
+  <div class="filter-field filter-select">
+    <label for="filterSelect">Filter</label>
+    <select id="filterSelect" #filterSelect (change)="onFilterChange(filterSelect.value)">
+      <option selected value="all">All</option>
+      <option value="active">Active</option>
+      <option value="completed">Completed</option>
+    </select>
+  </div>
+</section>

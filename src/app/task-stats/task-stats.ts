@@ -7,6 +7,7 @@ import { Component, input } from '@angular/core';
   styleUrl: './task-stats.css',
 })
 export class TaskStats {
+  public totalCount = input();
   public activeCount = input();
   public completedCount = input();
   public completionPercentage = input();
